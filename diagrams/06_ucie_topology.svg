@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Consolas, monospace">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="ag" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#22c55e"/>
+    </marker>
+    <marker id="ab" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="400" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">UCIe Link Topology — IO Die to Core Chiplets</text>
+  <text x="400" y="46" text-anchor="middle" font-size="10" fill="#64748b">2 links × 8 modules × 16.384 Tbps = 32.768 Tbps total  •  UCIe 2.0  •  CoWoS-L LSI bridge</text>
+
+  <!-- ==================== IO DIE (center) ==================== -->
+  <rect x="265" y="130" width="270" height="240" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+  <text x="400" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">IO Die (5nm)</text>
+
+  <!-- UCIe Controller 0 (left link) -->
+  <rect x="280" y="175" width="115" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="337" y="197" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">UCIe Ctrl 0</text>
+  <text x="337" y="213" text-anchor="middle" font-size="8" fill="#1e40af">→ Core_0 Link</text>
+
+  <!-- UCIe Controller 1 (right link) -->
+  <rect x="405" y="175" width="115" height="50" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="462" y="197" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">UCIe Ctrl 1</text>
+  <text x="462" y="213" text-anchor="middle" font-size="8" fill="#1e40af">→ Core_1 Link</text>
+
+  <!-- UCIe PHY modules (left group: 8 modules) -->
+  <rect x="280" y="240" width="115" height="110" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="337" y="259" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">PHY Modules</text>
+  <text x="337" y="274" text-anchor="middle" font-size="8" fill="#1e40af">Link 0  •  8 modules</text>
+  <!-- Module boxes -->
+  <rect x="285" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="297" y="290" text-anchor="middle" font-size="7" fill="white">M0</text>
+  <rect x="312" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="324" y="290" text-anchor="middle" font-size="7" fill="white">M1</text>
+  <rect x="339" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="351" y="290" text-anchor="middle" font-size="7" fill="white">M2</text>
+  <rect x="366" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="378" y="290" text-anchor="middle" font-size="7" fill="white">M3</text>
+  <rect x="285" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="297" y="308" text-anchor="middle" font-size="7" fill="white">M4</text>
+  <rect x="312" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="324" y="308" text-anchor="middle" font-size="7" fill="white">M5</text>
+  <rect x="339" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="351" y="308" text-anchor="middle" font-size="7" fill="white">M6</text>
+  <rect x="366" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="378" y="308" text-anchor="middle" font-size="7" fill="white">M7</text>
+  <text x="337" y="335" text-anchor="middle" font-size="7" fill="#1e40af">64 lanes/module × 32 GT/s</text>
+  <text x="337" y="347" text-anchor="middle" font-size="7" fill="#1e40af">= 2.048 Tbps/module</text>
+
+  <!-- UCIe PHY modules (right group: 8 modules) -->
+  <rect x="405" y="240" width="115" height="110" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="462" y="259" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">PHY Modules</text>
+  <text x="462" y="274" text-anchor="middle" font-size="8" fill="#1e40af">Link 1  •  8 modules</text>
+  <!-- Module boxes -->
+  <rect x="410" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="422" y="290" text-anchor="middle" font-size="7" fill="white">M0</text>
+  <rect x="437" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="449" y="290" text-anchor="middle" font-size="7" fill="white">M1</text>
+  <rect x="464" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="476" y="290" text-anchor="middle" font-size="7" fill="white">M2</text>
+  <rect x="491" y="280" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="503" y="290" text-anchor="middle" font-size="7" fill="white">M3</text>
+  <rect x="410" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="422" y="308" text-anchor="middle" font-size="7" fill="white">M4</text>
+  <rect x="437" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="449" y="308" text-anchor="middle" font-size="7" fill="white">M5</text>
+  <rect x="464" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="476" y="308" text-anchor="middle" font-size="7" fill="white">M6</text>
+  <rect x="491" y="298" width="24" height="14" rx="1" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/>
+  <text x="503" y="308" text-anchor="middle" font-size="7" fill="white">M7</text>
+  <text x="462" y="335" text-anchor="middle" font-size="7" fill="#1e40af">64 lanes/module × 32 GT/s</text>
+  <text x="462" y="347" text-anchor="middle" font-size="7" fill="#1e40af">= 2.048 Tbps/module</text>
+
+  <!-- LSI Bridge labels -->
+  <rect x="170" y="250" width="80" height="28" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="210" y="263" text-anchor="middle" font-size="8" font-weight="bold" fill="#92400e">LSI Bridge</text>
+  <text x="210" y="273" text-anchor="middle" font-size="7" fill="#b45309">CoWoS-L</text>
+
+  <rect x="550" y="250" width="80" height="28" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="590" y="263" text-anchor="middle" font-size="8" font-weight="bold" fill="#92400e">LSI Bridge</text>
+  <text x="590" y="273" text-anchor="middle" font-size="7" fill="#b45309">CoWoS-L</text>
+
+  <!-- ==================== CORE_0 (left) ==================== -->
+  <rect x="20" y="145" width="150" height="210" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
+  <text x="95" y="167" text-anchor="middle" font-size="11" font-weight="bold" fill="#9d174d">Core_0 (3nm)</text>
+
+  <rect x="35" y="183" width="120" height="45" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="95" y="203" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">UCIe PHY</text>
+  <text x="95" y="219" text-anchor="middle" font-size="8" fill="#9d174d">8 modules (Link 0)</text>
+
+  <rect x="35" y="240" width="120" height="40" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="95" y="258" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">UCIe Ctrl</text>
+  <text x="95" y="272" text-anchor="middle" font-size="8" fill="#9d174d">UCIe Streaming</text>
+
+  <rect x="35" y="293" width="120" height="50" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="95" y="313" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">B_in / Crossbar</text>
+  <text x="95" y="327" text-anchor="middle" font-size="8" fill="#9d174d">B_out / S2 iSLIP</text>
+  <text x="95" y="340" text-anchor="middle" font-size="8" fill="#9d174d">96 MB SRAM</text>
+
+  <!-- ==================== CORE_1 (right) ==================== -->
+  <rect x="630" y="145" width="150" height="210" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/>
+  <text x="705" y="167" text-anchor="middle" font-size="11" font-weight="bold" fill="#9d174d">Core_1 (3nm)</text>
+
+  <rect x="645" y="183" width="120" height="45" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="705" y="203" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">UCIe PHY</text>
+  <text x="705" y="219" text-anchor="middle" font-size="8" fill="#9d174d">8 modules (Link 1)</text>
+
+  <rect x="645" y="240" width="120" height="40" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="705" y="258" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">UCIe Ctrl</text>
+  <text x="705" y="272" text-anchor="middle" font-size="8" fill="#9d174d">UCIe Streaming</text>
+
+  <rect x="645" y="293" width="120" height="50" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="705" y="313" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">B_in / Crossbar</text>
+  <text x="705" y="327" text-anchor="middle" font-size="8" fill="#9d174d">B_out / S2 iSLIP</text>
+  <text x="705" y="340" text-anchor="middle" font-size="8" fill="#9d174d">96 MB SRAM</text>
+
+  <!-- ==================== LINK 0 ARROWS ==================== -->
+  <!-- IO → Core_0 -->
+  <line x1="265" y1="250" x2="250" y2="250" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="250" y1="250" x2="210" y2="250" stroke="#f59e0b" stroke-width="1.5"/>
+  <line x1="170" y1="250" x2="155" y2="250" stroke="#3b82f6" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="207" y="243" text-anchor="middle" font-size="7" fill="#3b82f6">IO → Core_0</text>
+
+  <!-- Core_0 → IO -->
+  <line x1="155" y1="262" x2="170" y2="262" stroke="#ec4899" stroke-width="2"/>
+  <line x1="210" y1="262" x2="265" y2="262" stroke="#ec4899" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="207" y="275" text-anchor="middle" font-size="7" fill="#9d174d">Core_0 → IO</text>
+
+  <!-- Link 0 bandwidth label -->
+  <rect x="30" y="368" width="240" height="35" rx="3" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
+  <text x="150" y="384" text-anchor="middle" font-size="8" font-weight="bold" fill="#14532d">Link 0 Bandwidth</text>
+  <text x="150" y="397" text-anchor="middle" font-size="8" fill="#166534">8 mod × 2.048 Tbps = 16.384 Tbps bidirectional</text>
+
+  <!-- ==================== LINK 1 ARROWS ==================== -->
+  <!-- IO → Core_1 -->
+  <line x1="535" y1="250" x2="550" y2="250" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="550" y1="250" x2="630" y2="250" stroke="#3b82f6" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="590" y="243" text-anchor="middle" font-size="7" fill="#3b82f6">IO → Core_1</text>
+
+  <!-- Core_1 → IO -->
+  <line x1="630" y1="262" x2="550" y2="262" stroke="#ec4899" stroke-width="2"/>
+  <line x1="550" y1="262" x2="535" y2="262" stroke="#ec4899" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="590" y="275" text-anchor="middle" font-size="7" fill="#9d174d">Core_1 → IO</text>
+
+  <!-- Link 1 bandwidth label -->
+  <rect x="530" y="368" width="240" height="35" rx="3" fill="#f0fdf4" stroke="#22c55e" stroke-width="1"/>
+  <text x="650" y="384" text-anchor="middle" font-size="8" font-weight="bold" fill="#14532d">Link 1 Bandwidth</text>
+  <text x="650" y="397" text-anchor="middle" font-size="8" fill="#166534">8 mod × 2.048 Tbps = 16.384 Tbps bidirectional</text>
+
+  <!-- ==================== SPECS TABLE ==================== -->
+  <rect x="240" y="380" width="320" height="108" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="400" y="398" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">UCIe Link Parameters</text>
+  <text x="260" y="416" font-size="8" fill="#475569">Standard:</text>
+  <text x="420" y="416" font-size="8" fill="#0f172a">UCIe 2.0 (32 GT/s); PHY ready for 3.0 (64 GT/s)</text>
+  <text x="260" y="432" font-size="8" fill="#475569">Protocol:</text>
+  <text x="420" y="432" font-size="8" fill="#0f172a">UCIe Streaming (lowest latency)</text>
+  <text x="260" y="448" font-size="8" fill="#475569">Bump pitch:</text>
+  <text x="420" y="448" font-size="8" fill="#0f172a">45 µm (UCIe-A Advanced Package)</text>
+  <text x="260" y="464" font-size="8" fill="#475569">Packaging:</text>
+  <text x="420" y="464" font-size="8" fill="#0f172a">CoWoS-L + LSI bridge at each IO↔Core boundary</text>
+  <text x="260" y="480" font-size="8" fill="#475569">v2.0 upgrade:</text>
+  <text x="420" y="480" font-size="8" fill="#0f172a">64 GT/s → 4 modules/link → same BW, half beachfront</text>
+
+  <!-- Routing annotation -->
+  <text x="400" y="127" text-anchor="middle" font-size="9" fill="#475569">Routing: dst_port[8:7] selects dst_grp (0–3) → CoreID = dst_port[0]</text>
+</svg>

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 530" font-family="Consolas, monospace">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="arr-b" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
+    </marker>
+    <marker id="arr-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#22c55e"/>
+    </marker>
+    <marker id="arr-v" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="530" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="550" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">IO Die Datapath Pipeline — Remote Path (IO → Core → IO)</text>
+  <text x="550" y="46" text-anchor="middle" font-size="10" fill="#64748b">Uncongested latency target: ≤ 240 ns  •  Local bypass (same IO die): ≤ 80 ns</text>
+
+  <!-- ==================== INGRESS IO DIE ==================== -->
+  <rect x="15" y="62" width="300" height="335" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="165" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">INGRESS IO DIE (5nm)</text>
+
+  <!-- SerDes/MAC -->
+  <rect x="35" y="95" width="125" height="48" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="97" y="115" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">SerDes / MAC+PCS</text>
+  <text x="97" y="130" text-anchor="middle" font-size="8" fill="#1e40af">2 × 224G lanes  •  KP4 FEC</text>
+  <line x1="5" y1="119" x2="35" y2="119" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="4" y="113" text-anchor="end" font-size="8" fill="#3b82f6">400G in</text>
+
+  <!-- Protocol Parser -->
+  <rect x="35" y="162" width="125" height="48" rx="4" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="97" y="181" text-anchor="middle" font-size="9" font-weight="bold" fill="#312e81">Protocol Parser</text>
+  <text x="97" y="196" text-anchor="middle" font-size="8" fill="#4338ca">AFH-G2  or  DL→TL unpack</text>
+  <text x="175" y="178" font-size="7" fill="#64748b">fwd table lookup</text>
+  <text x="175" y="188" font-size="7" fill="#64748b">VC mapping</text>
+  <text x="175" y="198" font-size="7" fill="#64748b">cell hdr assemble</text>
+
+  <!-- Cellifier -->
+  <rect x="35" y="229" width="125" height="48" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="97" y="248" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Cellifier</text>
+  <text x="97" y="263" text-anchor="middle" font-size="8" fill="#1e40af">payload → 128B cells + 8B hdr</text>
+
+  <!-- Admission (CBFC) -->
+  <rect x="35" y="296" width="125" height="48" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="97" y="314" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Admission (CBFC)</text>
+  <text x="97" y="329" text-anchor="middle" font-size="8" fill="#b45309">L1 fabric + L2 per-port</text>
+
+  <!-- Arrows within ingress -->
+  <line x1="97" y1="143" x2="97" y2="162" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="97" y1="210" x2="97" y2="229" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="97" y1="277" x2="97" y2="296" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Stage latency label -->
+  <rect x="230" y="95" width="72" height="22" rx="3" fill="#dbeafe"/>
+  <text x="266" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">20 ns total</text>
+
+  <!-- ==================== VOQ ==================== -->
+  <rect x="180" y="370" width="120" height="65" rx="4" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="240" y="390" text-anchor="middle" font-size="9" font-weight="bold" fill="white">Ingress VOQ</text>
+  <text x="240" y="405" text-anchor="middle" font-size="8" fill="white">VOQ[dst_grp][vc]</text>
+  <text x="240" y="420" text-anchor="middle" font-size="8" fill="white">32 queues  •  32 MB</text>
+
+  <line x1="97" y1="344" x2="97" y2="402" stroke="#475569" stroke-width="1.5"/>
+  <line x1="97" y1="402" x2="180" y2="402" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ==================== S0 SCHEDULER ==================== -->
+  <rect x="315" y="375" width="85" height="55" rx="4" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="357" y="397" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350f">S0 iSLIP</text>
+  <text x="357" y="412" text-anchor="middle" font-size="8" fill="#92400e">credit-gated</text>
+  <text x="357" y="424" text-anchor="middle" font-size="8" fill="#92400e">4 iterations/cyc</text>
+  <line x1="300" y1="402" x2="315" y2="402" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="315" y="438" width="85" height="20" rx="3" fill="#fef3c7"/>
+  <text x="357" y="452" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">20 ns</text>
+
+  <!-- ==================== UCIe IO→Core ==================== -->
+  <rect x="415" y="375" width="88" height="55" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="459" y="396" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">UCIe</text>
+  <text x="459" y="410" text-anchor="middle" font-size="8" fill="#475569">IO → Core</text>
+  <text x="459" y="422" text-anchor="middle" font-size="8" fill="#64748b">8 mod × 2.048T</text>
+  <line x1="400" y1="402" x2="415" y2="402" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="415" y="438" width="88" height="20" rx="3" fill="#f1f5f9"/>
+  <text x="459" y="452" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">40 ns</text>
+
+  <!-- ==================== CORE CHIPLET ==================== -->
+  <rect x="520" y="62" width="225" height="335" rx="6" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="632" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#9d174d">CORE CHIPLET (3nm)</text>
+
+  <!-- B_in -->
+  <rect x="540" y="95" width="88" height="55" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="584" y="118" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">B_in</text>
+  <text x="584" y="133" text-anchor="middle" font-size="8" fill="#9d174d">128 VOQs  •  20 MB</text>
+
+  <!-- Crossbar -->
+  <rect x="540" y="172" width="185" height="55" rx="4" fill="#ec4899" stroke="#be185d" stroke-width="1.5"/>
+  <text x="632" y="196" text-anchor="middle" font-size="10" font-weight="bold" fill="white">4×4 Crossbar</text>
+  <text x="632" y="213" text-anchor="middle" font-size="8" fill="#fce7f3">Cell-switched  •  1.0 GHz  •  16 cells/cycle</text>
+
+  <!-- B_out -->
+  <rect x="636" y="95" width="88" height="55" rx="4" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="680" y="118" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">B_out</text>
+  <text x="680" y="133" text-anchor="middle" font-size="8" fill="#9d174d">32 queues  •  20 MB</text>
+
+  <!-- S2 Scheduler in Core -->
+  <rect x="540" y="249" width="88" height="48" rx="4" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="584" y="270" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">S2 iSLIP</text>
+  <text x="584" y="285" text-anchor="middle" font-size="8" fill="#92400e">4 iterations/cyc</text>
+
+  <rect x="636" y="249" width="88" height="48" rx="4" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="680" y="270" text-anchor="middle" font-size="9" font-weight="bold" fill="#9d174d">Core Total</text>
+  <text x="680" y="285" text-anchor="middle" font-size="9" fill="#9d174d">60 ns</text>
+  <text x="680" y="297" text-anchor="middle" font-size="8" fill="#9d174d">(buf+xbar+sched)</text>
+
+  <!-- Arrows in core -->
+  <line x1="584" y1="150" x2="584" y2="172" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="680" y1="172" x2="680" y2="150" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Connect UCIe to Core B_in -->
+  <line x1="503" y1="402" x2="530" y2="402" stroke="#475569" stroke-width="1.5"/>
+  <line x1="530" y1="402" x2="530" y2="122" stroke="#475569" stroke-width="1.5"/>
+  <line x1="530" y1="122" x2="540" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ==================== UCIe Core→IO ==================== -->
+  <rect x="760" y="375" width="88" height="55" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="804" y="396" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">UCIe</text>
+  <text x="804" y="410" text-anchor="middle" font-size="8" fill="#475569">Core → IO</text>
+  <text x="804" y="422" text-anchor="middle" font-size="8" fill="#64748b">8 mod × 2.048T</text>
+  <rect x="760" y="438" width="88" height="20" rx="3" fill="#f1f5f9"/>
+  <text x="804" y="452" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">40 ns</text>
+
+  <!-- Connect Core B_out to UCIe -->
+  <line x1="724" y1="122" x2="745" y2="122" stroke="#475569" stroke-width="1.5"/>
+  <line x1="745" y1="122" x2="745" y2="402" stroke="#475569" stroke-width="1.5"/>
+  <line x1="745" y1="402" x2="760" y2="402" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ==================== EGRESS IO DIE ==================== -->
+  <rect x="865" y="62" width="220" height="335" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="975" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">EGRESS IO DIE (5nm)</text>
+
+  <!-- LLR Buffer -->
+  <rect x="885" y="95" width="180" height="45" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="975" y="115" text-anchor="middle" font-size="9" font-weight="bold" fill="#9a3412">LLR Replay Buffer</text>
+  <text x="975" y="129" text-anchor="middle" font-size="8" fill="#c2410c">256 cells/port  •  12 MB total  •  CRC replay</text>
+
+  <!-- Egress Reassembly -->
+  <rect x="885" y="158" width="180" height="45" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="975" y="178" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Egress Reassembly</text>
+  <text x="975" y="193" text-anchor="middle" font-size="8" fill="#1e40af">Cells → packet/flit  •  CBFC gated  •  2 MB</text>
+
+  <!-- Protocol Framing -->
+  <rect x="885" y="221" width="180" height="45" rx="4" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="975" y="241" text-anchor="middle" font-size="9" font-weight="bold" fill="#312e81">Protocol Framing</text>
+  <text x="975" y="256" text-anchor="middle" font-size="8" fill="#4338ca">ESUN: AFH-G2  or  UALink: DL flit pack</text>
+
+  <!-- MAC + SerDes TX -->
+  <rect x="885" y="284" width="180" height="48" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="975" y="304" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">MAC TX + SerDes</text>
+  <text x="975" y="319" text-anchor="middle" font-size="8" fill="#1e40af">KP4 FEC  •  2 × 224G  •  CBFC OS inject</text>
+
+  <!-- Arrows within egress -->
+  <line x1="975" y1="140" x2="975" y2="158" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="975" y1="203" x2="975" y2="221" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="975" y1="266" x2="975" y2="284" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Connect UCIe to Egress LLR -->
+  <line x1="848" y1="402" x2="870" y2="402" stroke="#475569" stroke-width="1.5"/>
+  <line x1="870" y1="402" x2="870" y2="117" stroke="#475569" stroke-width="1.5"/>
+  <line x1="870" y1="117" x2="885" y2="117" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- External output -->
+  <line x1="1065" y1="308" x2="1095" y2="308" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr-b)"/>
+  <text x="1075" y="300" font-size="8" fill="#3b82f6">400G out</text>
+
+  <!-- Stage latency label for egress -->
+  <rect x="885" y="340" width="180" height="22" rx="3" fill="#dbeafe"/>
+  <text x="975" y="355" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">40 ns total</text>
+
+  <!-- ==================== LOCAL BYPASS ==================== -->
+  <rect x="165" y="475" width="700" height="30" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="515" y="495" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">LOCAL BYPASS (dst_grp=0, same IO die):  72×72 Crossbar  —  ≤ 80 ns  —  Core chiplets not involved</text>
+
+  <!-- Total latency bar at top -->
+  <rect x="15" y="58" width="850" height="3" rx="1" fill="#475569"/>
+  <text x="422" y="54" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">TOTAL REMOTE PATH:  20 + 20 + 40 + 60 + 40 + 40 = 220–240 ns uncongested</text>
+
+  <!-- Latency boxes under pipeline -->
+  <rect x="15" y="462" width="300" height="10" rx="2" fill="#3b82f6" opacity="0.3"/>
+  <rect x="315" y="462" width="188" height="10" rx="2" fill="#f59e0b" opacity="0.4"/>
+  <rect x="503" y="462" width="362" height="10" rx="2" fill="#ec4899" opacity="0.3"/>
+  <text x="165" y="471" text-anchor="middle" font-size="7" fill="#1e40af">Ingress IO: 20 ns</text>
+  <text x="409" y="471" text-anchor="middle" font-size="7" fill="#92400e">S0+UCIe: 60 ns</text>
+  <text x="684" y="471" text-anchor="middle" font-size="7" fill="#9d174d">Core: 60 ns</text>
+</svg>

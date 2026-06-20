@@ -48,6 +48,8 @@ This document covers the custom RTL blocks and the full IO die integration.
 
 ## 3. Block Architecture
 
+![IO Die Overview](diagrams/01_io_die_overview.svg)
+
 ### 3.1 Component List
 
 | Block | Type | Instances | Description |
@@ -65,7 +67,11 @@ This document covers the custom RTL blocks and the full IO die integration.
 | DW UCIe Controller | Synopsys IP | 2 (1 per link) | UCIe streaming, link management |
 | Caliptra RoT | Custom RTL | 1 | RISC-V management, secure boot, VC7 |
 
-### 3.2 Ingress Datapath (per port, left to right)
+### 3.2 Datapath Pipeline
+
+![Datapath Pipeline](diagrams/02_datapath_pipeline.svg)
+
+### 3.3 Ingress Datapath (per port, left to right)
 
 ```
 External SerDes lane
@@ -77,7 +83,7 @@ External SerDes lane
   → (local: 72×72 crossbar) OR (remote: CBFC gate → UCIe Controller → UCIe PHY → Core)
 ```
 
-### 3.3 Egress Datapath (per port, right to left)
+### 3.4 Egress Datapath (per port, right to left)
 
 ```
 From UCIe PHY ← Core  (remote cells)
@@ -246,6 +252,9 @@ Populated by Caliptra management RISC-V at boot; runtime-updatable via VC7.
 
 ### 4.5 Common Cell Header (8 bytes)
 
+![Cell Header Format](diagrams/05_cell_header_format.svg)
+
+
 Both protocol parsers produce a unified 8-byte cell header prepended to each
 128B cell payload. All downstream logic (VOQs, schedulers, crossbar, credit
 managers, egress) operates exclusively on this header.
@@ -321,6 +330,8 @@ to 128B+ effective payload sizes.
 
 ## 6. Ingress VOQ Arrays
 
+![VOQ Organization](diagrams/03_voq_organization.svg)
+
 ### 6.1 Organization
 
 Each IO die maintains a single VOQ array indexed by destination group and
@@ -355,6 +366,8 @@ iSLIP scheduler parameters:
 ---
 
 ## 7. CBFC Credit Management
+
+![CBFC Credit Flow](diagrams/04_cbfc_credit_flow.svg)
 
 ### 7.1 Two-Level Credit Scheme
 
@@ -596,6 +609,8 @@ relationship. The UCIe spec supports both; the choice is package-level.
 ---
 
 ## 15. UCIe Interface
+
+![UCIe Topology](diagrams/06_ucie_topology.svg)
 
 See [specs/synopsys_ip_reference.md](specs/synopsys_ip_reference.md) §3–4 for
 UCIe PHY and Controller IP details. Key IO-die–level parameters:

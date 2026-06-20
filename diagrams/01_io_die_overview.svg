@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" font-family="Consolas, monospace">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="ag" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="av" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#7c3aed"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="760" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="550" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f172a">IO Die Internal Architecture (5nm)</text>
+  <text x="550" y="50" text-anchor="middle" font-size="11" fill="#64748b">72 Ports × 400G = 28.8 Tbps  •  46 MB SRAM  •  ESUN / UALink Static Protocol Mode</text>
+
+  <!-- Outer chiplet boundary -->
+  <rect x="20" y="62" width="1065" height="682" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+
+  <!-- ==================== INGRESS PATH ==================== -->
+  <text x="390" y="82" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">INGRESS PATH</text>
+
+  <!-- External input -->
+  <line x1="20" y1="150" x2="38" y2="150" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="20" y1="163" x2="38" y2="163" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="20" y1="176" x2="38" y2="176" stroke="#3b82f6" stroke-width="2"/>
+  <text x="19" y="147" text-anchor="end" font-size="8" fill="#3b82f6">72×</text>
+  <text x="19" y="179" text-anchor="end" font-size="8" fill="#3b82f6">400G</text>
+
+  <!-- Block 1: SerDes PHY -->
+  <rect x="38" y="97" width="108" height="118" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="92" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">SerDes PHY</text>
+  <text x="92" y="130" text-anchor="middle" font-size="8" fill="#3b82f6">▸ Synopsys DW</text>
+  <text x="92" y="147" text-anchor="middle" font-size="9" fill="#1e40af">144 lanes</text>
+  <text x="92" y="162" text-anchor="middle" font-size="9" fill="#1e40af">× 224 Gbps</text>
+  <text x="92" y="177" text-anchor="middle" font-size="9" fill="#1e40af">PAM-4 RX</text>
+  <text x="92" y="192" text-anchor="middle" font-size="9" fill="#1e40af">ADC+DSP EQ</text>
+  <line x1="146" y1="156" x2="164" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block 2: MAC+PCS -->
+  <rect x="164" y="97" width="108" height="118" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="218" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">MAC+PCS+FEC</text>
+  <text x="218" y="130" text-anchor="middle" font-size="8" fill="#3b82f6">▸ Synopsys DW</text>
+  <text x="218" y="147" text-anchor="middle" font-size="9" fill="#1e40af">72 instances</text>
+  <text x="218" y="162" text-anchor="middle" font-size="9" fill="#1e40af">KP4 RS-FEC</text>
+  <text x="218" y="177" text-anchor="middle" font-size="9" fill="#1e40af">CBFC detect</text>
+  <text x="218" y="192" text-anchor="middle" font-size="9" fill="#1e40af">DL CRC strip</text>
+  <line x1="272" y1="156" x2="290" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block 3: Protocol Parser -->
+  <rect x="290" y="97" width="118" height="118" rx="4" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="349" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#312e81">Protocol</text>
+  <text x="349" y="131" text-anchor="middle" font-size="9" font-weight="bold" fill="#312e81">Parser</text>
+  <text x="349" y="147" text-anchor="middle" font-size="8" fill="#4338ca">static config</text>
+  <rect x="300" y="156" width="97" height="16" rx="2" fill="#818cf8"/>
+  <text x="349" y="168" text-anchor="middle" font-size="8" fill="white">ESUN: AFH-G2</text>
+  <rect x="300" y="176" width="97" height="16" rx="2" fill="#818cf8"/>
+  <text x="349" y="188" text-anchor="middle" font-size="8" fill="white">UALink: DL→TL</text>
+  <text x="349" y="207" text-anchor="middle" font-size="8" fill="#4338ca">1024-entry fwd tbl</text>
+  <line x1="408" y1="156" x2="426" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block 4: Cellifier -->
+  <rect x="426" y="97" width="105" height="118" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="478" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Cellifier</text>
+  <text x="478" y="134" text-anchor="middle" font-size="9" fill="#1e40af">Segment to</text>
+  <text x="478" y="149" text-anchor="middle" font-size="9" fill="#1e40af">128B cells</text>
+  <text x="478" y="165" text-anchor="middle" font-size="9" fill="#1e40af">Prepend 8B</text>
+  <text x="478" y="180" text-anchor="middle" font-size="9" fill="#1e40af">cell header</text>
+  <text x="478" y="200" text-anchor="middle" font-size="8" fill="#1e40af">UALink pair-pack</text>
+  <line x1="531" y1="156" x2="549" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block 5: Admission Control -->
+  <rect x="549" y="97" width="112" height="118" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="605" y="114" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Admission</text>
+  <text x="605" y="129" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Control</text>
+  <text x="605" y="146" text-anchor="middle" font-size="8" fill="#b45309">L2 per-port:</text>
+  <text x="605" y="161" text-anchor="middle" font-size="9" fill="#b45309">288 counters</text>
+  <text x="605" y="176" text-anchor="middle" font-size="9" fill="#b45309">64 cred/port</text>
+  <text x="605" y="193" text-anchor="middle" font-size="8" fill="#b45309">L1 fabric:</text>
+  <text x="605" y="208" text-anchor="middle" font-size="8" fill="#b45309">32 counters</text>
+  <!-- Drop arrow -->
+  <line x1="605" y1="97" x2="605" y2="76" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,2" marker-end="url(#ar)"/>
+  <text x="618" y="80" font-size="8" fill="#dc2626">reject→backpressure</text>
+  <line x1="661" y1="156" x2="679" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block 6: VOQ Array -->
+  <rect x="679" y="97" width="118" height="118" rx="4" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+  <text x="738" y="116" text-anchor="middle" font-size="9" font-weight="bold" fill="white">Ingress VOQ</text>
+  <text x="738" y="132" text-anchor="middle" font-size="9" fill="white">VOQ[dst_grp][vc]</text>
+  <text x="738" y="149" text-anchor="middle" font-size="9" fill="white">4 × 8 = 32 queues</text>
+  <text x="738" y="165" text-anchor="middle" font-size="9" fill="white">8,192 cells/queue</text>
+  <text x="738" y="181" text-anchor="middle" font-size="9" fill="white">32 MB SRAM</text>
+  <text x="738" y="197" text-anchor="middle" font-size="9" fill="white">iSLIP scheduled</text>
+  <text x="738" y="210" text-anchor="middle" font-size="8" fill="#dbeafe">VC7 strict priority</text>
+
+  <!-- ==================== UCIe SECTION ==================== -->
+  <rect x="820" y="75" width="250" height="290" rx="6" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="945" y="96" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">UCIe Interface</text>
+
+  <!-- Arrow VOQ → UCIe (for remote dst_groups) -->
+  <line x1="797" y1="150" x2="830" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="813" y="143" text-anchor="middle" font-size="7" fill="#475569">remote</text>
+
+  <!-- UCIe Controller -->
+  <rect x="835" y="105" width="220" height="62" rx="4" fill="#bbf7d0" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="945" y="124" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">UCIe Controller × 2</text>
+  <text x="945" y="139" text-anchor="middle" font-size="8" fill="#166534">Synopsys DW UCIe Controller</text>
+  <text x="945" y="154" text-anchor="middle" font-size="8" fill="#166534">UCIe Streaming  •  FDI 512-bit bus</text>
+
+  <!-- UCIe PHY -->
+  <rect x="835" y="180" width="220" height="62" rx="4" fill="#bbf7d0" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="945" y="199" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">UCIe PHY × 16 modules</text>
+  <text x="945" y="214" text-anchor="middle" font-size="8" fill="#166534">Synopsys DW UCIe PHY</text>
+  <text x="945" y="229" text-anchor="middle" font-size="8" fill="#166534">8 modules/link  •  45 µm bump pitch</text>
+
+  <!-- Link 0 -->
+  <rect x="835" y="256" width="95" height="45" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1"/>
+  <text x="882" y="274" text-anchor="middle" font-size="8" font-weight="bold" fill="#14532d">Link 0 → Core_0</text>
+  <text x="882" y="288" text-anchor="middle" font-size="8" fill="#166534">16.384 Tbps</text>
+  <line x1="930" y1="278" x2="1075" y2="278" stroke="#22c55e" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="1055" y="272" text-anchor="end" font-size="8" fill="#166534">Core_0</text>
+
+  <!-- Link 1 -->
+  <rect x="835" y="310" width="95" height="45" rx="4" fill="#dcfce7" stroke="#22c55e" stroke-width="1"/>
+  <text x="882" y="328" text-anchor="middle" font-size="8" font-weight="bold" fill="#14532d">Link 1 → Core_1</text>
+  <text x="882" y="342" text-anchor="middle" font-size="8" fill="#166534">16.384 Tbps</text>
+  <line x1="930" y1="332" x2="1075" y2="332" stroke="#22c55e" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="1055" y="326" text-anchor="end" font-size="8" fill="#166534">Core_1</text>
+
+  <text x="945" y="372" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">Total: 32.768 Tbps</text>
+  <text x="945" y="386" text-anchor="middle" font-size="8" fill="#166534">1.14× over 28.8T line rate</text>
+  <text x="945" y="401" text-anchor="middle" font-size="8" fill="#166534">CoWoS-L LSI bridge per link</text>
+
+  <!-- ==================== LOCAL CROSSBAR ==================== -->
+  <rect x="679" y="240" width="118" height="65" rx="4" fill="#e9d5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="738" y="259" text-anchor="middle" font-size="9" font-weight="bold" fill="#4c1d95">72×72 Local</text>
+  <text x="738" y="274" text-anchor="middle" font-size="9" font-weight="bold" fill="#4c1d95">Crossbar</text>
+  <text x="738" y="291" text-anchor="middle" font-size="9" fill="#5b21b6">~80 ns latency</text>
+  <text x="738" y="304" text-anchor="middle" font-size="8" fill="#5b21b6">dst_grp=0 traffic only</text>
+  <!-- VOQ → local crossbar -->
+  <line x1="738" y1="215" x2="738" y2="240" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#av)"/>
+  <text x="750" y="232" font-size="7" fill="#7c3aed">local</text>
+
+  <!-- ==================== SEPARATOR ==================== -->
+  <line x1="30" y1="340" x2="800" y2="340" stroke="#3b82f6" stroke-width="1" stroke-dasharray="8,4"/>
+
+  <!-- ==================== EGRESS PATH ==================== -->
+  <text x="390" y="358" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e40af">EGRESS PATH</text>
+
+  <!-- Block E6: LLR Replay Buffer -->
+  <rect x="679" y="370" width="118" height="118" rx="4" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="738" y="389" text-anchor="middle" font-size="9" font-weight="bold" fill="#9a3412">LLR Replay</text>
+  <text x="738" y="404" text-anchor="middle" font-size="9" font-weight="bold" fill="#9a3412">Buffer</text>
+  <text x="738" y="421" text-anchor="middle" font-size="9" fill="#c2410c">256 cells/port</text>
+  <text x="738" y="436" text-anchor="middle" font-size="9" fill="#c2410c">32 KB each</text>
+  <text x="738" y="452" text-anchor="middle" font-size="9" fill="#c2410c">72 ports total</text>
+  <text x="738" y="467" text-anchor="middle" font-size="9" fill="#c2410c">12 MB SRAM</text>
+  <text x="738" y="482" text-anchor="middle" font-size="8" fill="#c2410c">covers 400G BDP</text>
+  <!-- Arrow from UCIe to LLR -->
+  <line x1="820" y1="429" x2="797" y2="429" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <!-- Arrow from local crossbar to LLR -->
+  <line x1="738" y1="305" x2="738" y2="370" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#av)"/>
+  <!-- Arrow LLR → Reassembly -->
+  <line x1="679" y1="429" x2="661" y2="429" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block E5: Egress Reassembly -->
+  <rect x="549" y="370" width="112" height="118" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="605" y="389" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Egress</text>
+  <text x="605" y="404" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Reassembly</text>
+  <text x="605" y="421" text-anchor="middle" font-size="9" fill="#1e40af">Collect by</text>
+  <text x="605" y="436" text-anchor="middle" font-size="9" fill="#1e40af">{sop,eop,seq}</text>
+  <text x="605" y="452" text-anchor="middle" font-size="9" fill="#1e40af">Strip cell hdr</text>
+  <text x="605" y="467" text-anchor="middle" font-size="9" fill="#1e40af">2 MB SRAM</text>
+  <text x="605" y="482" text-anchor="middle" font-size="8" fill="#1e40af">CBFC gated</text>
+  <line x1="549" y1="429" x2="531" y2="429" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block E4: Protocol Framing -->
+  <rect x="418" y="370" width="113" height="118" rx="4" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="474" y="389" text-anchor="middle" font-size="9" font-weight="bold" fill="#312e81">Protocol</text>
+  <text x="474" y="404" text-anchor="middle" font-size="9" font-weight="bold" fill="#312e81">Framing</text>
+  <text x="474" y="420" text-anchor="middle" font-size="8" fill="#4338ca">static config</text>
+  <rect x="428" y="430" width="92" height="15" rx="2" fill="#818cf8"/>
+  <text x="474" y="442" text-anchor="middle" font-size="8" fill="white">ESUN: add AFH-G2</text>
+  <rect x="428" y="449" width="92" height="15" rx="2" fill="#818cf8"/>
+  <text x="474" y="461" text-anchor="middle" font-size="8" fill="white">UALink: pack DL flit</text>
+  <text x="474" y="480" text-anchor="middle" font-size="8" fill="#4338ca">Pad strip • FCS gen</text>
+  <line x1="418" y1="429" x2="400" y2="429" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block E3: MAC TX -->
+  <rect x="282" y="370" width="118" height="118" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="341" y="389" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">MAC TX</text>
+  <text x="341" y="404" text-anchor="middle" font-size="8" fill="#3b82f6">▸ Synopsys DW</text>
+  <text x="341" y="420" text-anchor="middle" font-size="9" fill="#1e40af">KP4 FEC enc</text>
+  <text x="341" y="435" text-anchor="middle" font-size="9" fill="#1e40af">CBFC OS inject</text>
+  <text x="341" y="450" text-anchor="middle" font-size="9" fill="#1e40af">CRC insert</text>
+  <text x="341" y="465" text-anchor="middle" font-size="9" fill="#1e40af">64B/66B enc</text>
+  <text x="341" y="480" text-anchor="middle" font-size="9" fill="#1e40af">Lane stripe</text>
+  <line x1="282" y1="429" x2="264" y2="429" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Block E2: SerDes TX -->
+  <rect x="156" y="370" width="108" height="118" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="210" y="389" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">SerDes TX</text>
+  <text x="210" y="404" text-anchor="middle" font-size="8" fill="#3b82f6">▸ Synopsys DW</text>
+  <text x="210" y="420" text-anchor="middle" font-size="9" fill="#1e40af">144 lanes</text>
+  <text x="210" y="435" text-anchor="middle" font-size="9" fill="#1e40af">× 224 Gbps</text>
+  <text x="210" y="451" text-anchor="middle" font-size="9" fill="#1e40af">PAM-4 TX</text>
+  <text x="210" y="466" text-anchor="middle" font-size="9" fill="#1e40af">DAC + FFE</text>
+  <text x="210" y="481" text-anchor="middle" font-size="9" fill="#1e40af">CCA adapt</text>
+
+  <!-- External output arrows from SerDes TX -->
+  <line x1="156" y1="420" x2="20" y2="420" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="156" y1="433" x2="20" y2="433" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="156" y1="446" x2="20" y2="446" stroke="#3b82f6" stroke-width="2"/>
+  <text x="19" y="417" text-anchor="end" font-size="8" fill="#3b82f6">72×</text>
+  <text x="19" y="449" text-anchor="end" font-size="8" fill="#3b82f6">400G</text>
+
+  <!-- ==================== CREDIT RETURNS ==================== -->
+  <!-- L2: egress drain → admission control -->
+  <path d="M 605,488 L 605,540 L 605,540" stroke="#16a34a" stroke-width="1.3" fill="none" stroke-dasharray="5,3"/>
+  <path d="M 605,540 L 605,540 L 200,540 L 200,215" stroke="#16a34a" stroke-width="1.3" fill="none" stroke-dasharray="5,3" marker-end="url(#ag)"/>
+  <text x="400" y="552" text-anchor="middle" font-size="8" fill="#16a34a">← L2 credit return: egress drain → admission control (per-port)</text>
+
+  <!-- L1: destination egress → source fabric credit manager (via ordered set) -->
+  <path d="M 341,488 L 341,565 L 700,565" stroke="#16a34a" stroke-width="1.3" fill="none" stroke-dasharray="5,3"/>
+  <path d="M 700,565 L 700,540 L 605,540" stroke="#16a34a" stroke-width="1.3" fill="none" stroke-dasharray="5,3" marker-end="url(#ag)"/>
+  <text x="520" y="578" text-anchor="middle" font-size="8" fill="#16a34a">← L1 credit return: CBFC ordered set in 64B/66B stream → fabric credit manager</text>
+
+  <!-- ==================== CALIPTRA ==================== -->
+  <rect x="30" y="510" width="155" height="100" rx="4" fill="#fae8ff" stroke="#a855f7" stroke-width="1.5"/>
+  <text x="107" y="530" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8">Caliptra RoT</text>
+  <text x="107" y="547" text-anchor="middle" font-size="8" fill="#7e22ce">RISC-V  •  500 MHz</text>
+  <text x="107" y="563" text-anchor="middle" font-size="8" fill="#7e22ce">Secure boot (ECDSA-P384)</text>
+  <text x="107" y="579" text-anchor="middle" font-size="8" fill="#7e22ce">Fwd table populate</text>
+  <text x="107" y="595" text-anchor="middle" font-size="8" fill="#7e22ce">VC7 traffic • gNMI/SAI/YANG</text>
+  <text x="107" y="610" text-anchor="middle" font-size="8" fill="#7e22ce">CSB to all 6 dies</text>
+  <!-- Sideband to parser -->
+  <line x1="185" y1="555" x2="290" y2="555" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#a)"/>
+  <text x="237" y="548" text-anchor="middle" font-size="8" fill="#a855f7">VC7 / CSB sideband</text>
+
+  <!-- ==================== SRAM SUMMARY ==================== -->
+  <rect x="30" y="630" width="1040" height="50" rx="4" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="550" y="651" text-anchor="middle" font-size="10" fill="#1e40af">
+    <tspan font-weight="bold">SRAM: </tspan>
+    <tspan>Ingress VOQ 32 MB  +  LLR Replay 12 MB  +  Egress Reassembly 2 MB  =  </tspan>
+    <tspan font-weight="bold">46 MB per IO die</tspan>
+  </text>
+  <text x="550" y="668" text-anchor="middle" font-size="9" fill="#64748b">
+    Power (preliminary): SerDes 60W  +  MAC 12W  +  UCIe 9W  +  Custom RTL ~25W  +  SRAM ~12W  ≈  120W per IO die
+  </text>
+</svg>

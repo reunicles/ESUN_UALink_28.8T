@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 580" font-family="Consolas, monospace">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#475569"/>
+    </marker>
+    <marker id="ag" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#16a34a"/>
+    </marker>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#dc2626"/>
+    </marker>
+    <marker id="ab" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#3b82f6"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="580" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="460" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">CBFC Two-Level Credit Flow</text>
+  <text x="460" y="46" text-anchor="middle" font-size="10" fill="#64748b">Level 1: Fabric credits (IO→Core backpressure)  •  Level 2: Per-port credits (switch admission)</text>
+
+  <!-- ==================== SOURCE XPU (left) ==================== -->
+  <rect x="20" y="80" width="110" height="60" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="75" y="107" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">Source XPU</text>
+  <text x="75" y="122" text-anchor="middle" font-size="8" fill="#475569">Sends packets</text>
+
+  <!-- ==================== INGRESS IO DIE ==================== -->
+  <rect x="155" y="62" width="290" height="300" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="300" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">Ingress IO Die</text>
+
+  <!-- Ingress port -->
+  <rect x="170" y="100" width="115" height="48" rx="4" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="227" y="120" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Ingress Port</text>
+  <text x="227" y="135" text-anchor="middle" font-size="8" fill="#1e40af">SerDes → MAC → Parser</text>
+  <!-- Source → Ingress -->
+  <line x1="130" y1="110" x2="170" y2="110" stroke="#3b82f6" stroke-width="2" marker-end="url(#ab)"/>
+
+  <!-- L2 Credit Check box -->
+  <rect x="170" y="168" width="115" height="55" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="227" y="186" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">L2 Credit Check</text>
+  <text x="227" y="200" text-anchor="middle" font-size="8" fill="#b45309">Per dst_port counter</text>
+  <text x="227" y="214" text-anchor="middle" font-size="8" fill="#b45309">288 counters, 64 each</text>
+  <line x1="227" y1="148" x2="227" y2="168" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Reject arrow -->
+  <line x1="170" y1="190" x2="130" y2="190" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#ar)"/>
+  <text x="148" y="184" text-anchor="middle" font-size="7" fill="#dc2626">reject</text>
+  <text x="148" y="196" text-anchor="middle" font-size="7" fill="#dc2626">backpress</text>
+
+  <!-- VOQ -->
+  <rect x="170" y="243" width="115" height="55" rx="4" fill="#93c5fd" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="227" y="264" text-anchor="middle" font-size="9" font-weight="bold" fill="white">VOQ Array</text>
+  <text x="227" y="279" text-anchor="middle" font-size="8" fill="white">VOQ[dst_grp][vc]</text>
+  <text x="227" y="292" text-anchor="middle" font-size="8" fill="white">32 queues · 32 MB</text>
+  <line x1="227" y1="223" x2="227" y2="243" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- L1 Credit Check -->
+  <rect x="310" y="168" width="120" height="55" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="370" y="186" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">L1 Credit Check</text>
+  <text x="370" y="200" text-anchor="middle" font-size="8" fill="#b45309">Per (dst_grp, vc)</text>
+  <text x="370" y="214" text-anchor="middle" font-size="8" fill="#b45309">32 counters, 256 each</text>
+
+  <!-- Cell to L1 check (from VOQ drain) -->
+  <line x1="285" y1="270" x2="370" y2="270" stroke="#475569" stroke-width="1.5"/>
+  <line x1="370" y1="270" x2="370" y2="223" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="330" y="265" text-anchor="middle" font-size="7" fill="#475569">drain</text>
+
+  <!-- Block if L1 empty -->
+  <line x1="430" y1="190" x2="448" y2="190" stroke="#dc2626" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+  <text x="463" y="194" font-size="7" fill="#dc2626">block if</text>
+  <text x="463" y="204" font-size="7" fill="#dc2626">counter=0</text>
+
+  <!-- ==================== UCIe ==================== -->
+  <rect x="480" y="168" width="80" height="55" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="520" y="190" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">UCIe</text>
+  <text x="520" y="204" text-anchor="middle" font-size="8" fill="#475569">IO→Core</text>
+  <text x="520" y="216" text-anchor="middle" font-size="7" fill="#64748b">16.384 Tbps</text>
+
+  <line x1="430" y1="195" x2="480" y2="195" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="455" y="189" text-anchor="middle" font-size="7" fill="#475569">cell</text>
+
+  <!-- L1 decrement annotation -->
+  <text x="455" y="168" text-anchor="middle" font-size="7" fill="#dc2626">−1 L1 credit</text>
+  <line x1="455" y1="172" x2="380" y2="185" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3,2"/>
+
+  <!-- ==================== CORE CHIPLET ==================== -->
+  <rect x="580" y="150" width="120" height="120" rx="6" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="640" y="170" text-anchor="middle" font-size="9" font-weight="bold" fill="#9d174d">Core Chiplet</text>
+  <rect x="595" y="180" width="90" height="35" rx="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
+  <text x="640" y="196" text-anchor="middle" font-size="8" fill="#831843">B_in / Crossbar</text>
+  <text x="640" y="208" text-anchor="middle" font-size="7" fill="#9d174d">internal fabric</text>
+
+  <rect x="595" y="225" width="90" height="35" rx="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="1"/>
+  <text x="640" y="241" text-anchor="middle" font-size="8" fill="#831843">B_out queues</text>
+  <text x="640" y="253" text-anchor="middle" font-size="7" fill="#9d174d">32 per Core die</text>
+
+  <line x1="560" y1="195" x2="595" y2="195" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="640" y1="215" x2="640" y2="225" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ==================== UCIe Core→IO ==================== -->
+  <rect x="580" y="295" width="80" height="55" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="620" y="317" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">UCIe</text>
+  <text x="620" y="331" text-anchor="middle" font-size="8" fill="#475569">Core→IO</text>
+  <line x1="640" y1="270" x2="640" y2="295" stroke="#475569" stroke-width="1.5"/>
+  <line x1="640" y1="295" x2="620" y2="295" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ==================== EGRESS IO DIE ==================== -->
+  <rect x="680" y="62" width="220" height="300" rx="6" fill="#ecfdf5" stroke="#22c55e" stroke-width="2"/>
+  <text x="790" y="82" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Egress IO Die</text>
+
+  <!-- Receive from Core -->
+  <rect x="695" y="100" width="190" height="45" rx="4" fill="#bbf7d0" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="790" y="120" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">Egress Receive</text>
+  <text x="790" y="134" text-anchor="middle" font-size="8" fill="#166534">cells from UCIe / local crossbar</text>
+  <line x1="660" y1="322" x2="700" y2="322" stroke="#475569" stroke-width="1.5"/>
+  <line x1="700" y1="322" x2="700" y2="122" stroke="#475569" stroke-width="1.5"/>
+  <line x1="700" y1="122" x2="695" y2="122" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Egress reassembly + CBFC gate -->
+  <rect x="695" y="163" width="190" height="50" rx="4" fill="#bbf7d0" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="790" y="183" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">Egress Reassembly</text>
+  <text x="790" y="197" text-anchor="middle" font-size="8" fill="#166534">CBFC gated  •  2 MB  •  LLR replay</text>
+  <line x1="790" y1="145" x2="790" y2="163" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Egress port (MAC+SerDes TX) -->
+  <rect x="695" y="232" width="190" height="50" rx="4" fill="#bbf7d0" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="790" y="252" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">Egress Port (MAC TX)</text>
+  <text x="790" y="266" text-anchor="middle" font-size="8" fill="#166534">CBFC ordered-set injection</text>
+  <line x1="790" y1="213" x2="790" y2="232" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Destination XPU -->
+  <rect x="695" y="305" width="190" height="45" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="790" y="328" text-anchor="middle" font-size="9" font-weight="bold" fill="#334155">Destination XPU</text>
+  <text x="790" y="342" text-anchor="middle" font-size="8" fill="#475569">Receives packets</text>
+  <line x1="790" y1="282" x2="790" y2="305" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ==================== CREDIT RETURN PATHS ==================== -->
+
+  <!-- L2 Credit Return: dst egress drain → src admission L2 counter -->
+  <text x="460" y="405" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">Credit Return Paths</text>
+
+  <!-- L2 Path box -->
+  <rect x="20" y="430" width="870" height="60" rx="4" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="460" y="450" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">L2 Per-Port Credit Return</text>
+  <text x="460" y="465" text-anchor="middle" font-size="8" fill="#166534">When a cell exits an egress port: L2 credit counter for that dst_port is incremented on the source IO die.</text>
+  <text x="460" y="479" text-anchor="middle" font-size="8" fill="#166534">Return mechanism: CBFC ordered set injected into 64B/66B stream of the egress link → received by ingress MAC → L2 counter +credit_count.</text>
+  <!-- Arrow visual for L2 -->
+  <line x1="790" y1="428" x2="790" y2="415" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="790" y1="415" x2="227" y2="415" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="227" y1="415" x2="227" y2="428" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#ag)"/>
+  <text x="509" y="410" text-anchor="middle" font-size="8" fill="#16a34a">← L2 credit return (CBFC ordered set)</text>
+
+  <!-- L1 Path box -->
+  <rect x="20" y="503" width="870" height="60" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="460" y="523" text-anchor="middle" font-size="9" font-weight="bold" fill="#854d0e">L1 Fabric Credit Return</text>
+  <text x="460" y="538" text-anchor="middle" font-size="8" fill="#92400e">When a cell is dequeued at the egress IO die: the (src_io, vc) L1 fabric credit is returned to the source IO die.</text>
+  <text x="460" y="552" text-anchor="middle" font-size="8" fill="#92400e">Return: CBFC ordered set in egress 64B/66B stream → source IO die CBFC L1 manager → counter +1 for (dst_grp, vc).</text>
+  <!-- Arrow visual for L1 -->
+  <line x1="790" y1="501" x2="790" y2="395" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="790" y1="395" x2="370" y2="395" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="370" y1="395" x2="370" y2="223" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#ag)"/>
+  <text x="575" y="391" text-anchor="middle" font-size="8" fill="#92400e">← L1 credit return (CBFC ordered set on egress 64B/66B stream)</text>
+
+  <!-- Counter sizing summary -->
+  <rect x="155" y="390" width="95" height="30" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="202" y="406" text-anchor="middle" font-size="7" fill="#92400e">L2: 288 counters</text>
+  <text x="202" y="417" text-anchor="middle" font-size="7" fill="#92400e">default 64 credits</text>
+
+  <rect x="305" y="390" width="130" height="30" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+  <text x="370" y="406" text-anchor="middle" font-size="7" fill="#92400e">L1: 4 dst_grp × 8 vc = 32 counters</text>
+  <text x="370" y="417" text-anchor="middle" font-size="7" fill="#92400e">default 256 credits each</text>
+</svg>

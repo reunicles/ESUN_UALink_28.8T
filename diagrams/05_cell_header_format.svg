@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 520" font-family="Consolas, monospace">
+  <rect width="1020" height="520" fill="#f8fafc" rx="8"/>
+
+  <!-- Title -->
+  <text x="510" y="28" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Common Cell Header Format (8 bytes / 64 bits)</text>
+  <text x="510" y="46" text-anchor="middle" font-size="10" fill="#64748b">Protocol-agnostic internal header prepended to every 128B cell payload  •  All downstream logic uses only this header</text>
+
+  <!-- ==================== BIT FIELD DIAGRAM ==================== -->
+
+  <!-- Bit position scale -->
+  <text x="60" y="74" font-size="8" fill="#94a3b8" text-anchor="middle">bit 63</text>
+  <text x="960" y="74" font-size="8" fill="#94a3b8" text-anchor="end">bit 0</text>
+
+  <!-- Field widths (total canvas 900px for 64 bits, starting x=60) -->
+  <!-- dst_port [63:55] = 9 bits  → 9/64 × 900 = 126.6 px  -->
+  <!-- vc [54:52] = 3 bits        → 3/64 × 900 = 42.2 px   -->
+  <!-- sop [51] = 1 bit           → 1/64 × 900 = 14.1 px   -->
+  <!-- cell_seq [50:47] = 4 bits  → 4/64 × 900 = 56.3 px   -->
+  <!-- eop [46] = 1 bit           → 1/64 × 900 = 14.1 px   -->
+  <!-- ord [45:44] = 2 bits       → 2/64 × 900 = 28.1 px   -->
+  <!-- src_port [43:35] = 9 bits  → 9/64 × 900 = 126.6 px  -->
+  <!-- pkt_seq [34:19] = 16 bits  → 16/64 × 900 = 225 px   -->
+  <!-- pad_len [18:7] = 12 bits   → 12/64 × 900 = 168.8 px -->
+  <!-- reserved [6:0] = 7 bits    → 7/64 × 900 = 98.4 px   -->
+
+  <!-- Field boxes (y=85 to y=145, height=60) -->
+
+  <!-- dst_port [63:55] 9 bits -->
+  <rect x="60" y="85" width="127" height="60" rx="2" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="123" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">dst_port</text>
+  <text x="123" y="125" text-anchor="middle" font-size="8" fill="#1e40af">[63:55]</text>
+  <text x="123" y="139" text-anchor="middle" font-size="8" fill="#1e40af">9 bits</text>
+
+  <!-- vc [54:52] 3 bits -->
+  <rect x="187" y="85" width="42" height="60" rx="2" fill="#c7d2fe" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="208" y="110" text-anchor="middle" font-size="8" font-weight="bold" fill="#312e81">vc</text>
+  <text x="208" y="123" text-anchor="middle" font-size="7" fill="#4338ca">[54:52]</text>
+  <text x="208" y="136" text-anchor="middle" font-size="7" fill="#4338ca">3b</text>
+
+  <!-- sop [51] 1 bit -->
+  <rect x="229" y="85" width="14" height="60" rx="2" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="236" y="104" text-anchor="middle" font-size="6" font-weight="bold" fill="#14532d">s</text>
+  <text x="236" y="114" text-anchor="middle" font-size="6" fill="#166534">o</text>
+  <text x="236" y="124" text-anchor="middle" font-size="6" fill="#166534">p</text>
+  <text x="236" y="138" text-anchor="middle" font-size="6" fill="#166534">[51]</text>
+
+  <!-- cell_seq [50:47] 4 bits -->
+  <rect x="243" y="85" width="56" height="60" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="271" y="107" text-anchor="middle" font-size="8" font-weight="bold" fill="#4c1d95">cell</text>
+  <text x="271" y="119" text-anchor="middle" font-size="8" font-weight="bold" fill="#4c1d95">_seq</text>
+  <text x="271" y="131" text-anchor="middle" font-size="7" fill="#5b21b6">[50:47]</text>
+  <text x="271" y="142" text-anchor="middle" font-size="7" fill="#5b21b6">4 bits</text>
+
+  <!-- eop [46] 1 bit -->
+  <rect x="299" y="85" width="14" height="60" rx="2" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="306" y="104" text-anchor="middle" font-size="6" font-weight="bold" fill="#14532d">e</text>
+  <text x="306" y="114" text-anchor="middle" font-size="6" fill="#166534">o</text>
+  <text x="306" y="124" text-anchor="middle" font-size="6" fill="#166534">p</text>
+  <text x="306" y="138" text-anchor="middle" font-size="6" fill="#166534">[46]</text>
+
+  <!-- ord [45:44] 2 bits -->
+  <rect x="313" y="85" width="28" height="60" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="327" y="108" text-anchor="middle" font-size="8" font-weight="bold" fill="#92400e">ord</text>
+  <text x="327" y="121" text-anchor="middle" font-size="7" fill="#b45309">[45:44]</text>
+  <text x="327" y="132" text-anchor="middle" font-size="7" fill="#b45309">2 bits</text>
+
+  <!-- src_port [43:35] 9 bits -->
+  <rect x="341" y="85" width="127" height="60" rx="2" fill="#bfdbfe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="404" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">src_port</text>
+  <text x="404" y="125" text-anchor="middle" font-size="8" fill="#1e40af">[43:35]</text>
+  <text x="404" y="139" text-anchor="middle" font-size="8" fill="#1e40af">9 bits</text>
+
+  <!-- pkt_seq [34:19] 16 bits -->
+  <rect x="468" y="85" width="225" height="60" rx="2" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="580" y="108" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">pkt_seq</text>
+  <text x="580" y="123" text-anchor="middle" font-size="8" fill="#9d174d">[34:19]  •  16 bits</text>
+  <text x="580" y="138" text-anchor="middle" font-size="8" fill="#9d174d">Transparent — never modified by switch</text>
+
+  <!-- pad_len [18:7] 12 bits -->
+  <rect x="693" y="85" width="169" height="60" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="777" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#9a3412">pad_len</text>
+  <text x="777" y="125" text-anchor="middle" font-size="8" fill="#c2410c">[18:7]  •  12 bits</text>
+  <text x="777" y="139" text-anchor="middle" font-size="8" fill="#c2410c">valid when eop=1</text>
+
+  <!-- reserved [6:0] 7 bits -->
+  <rect x="862" y="85" width="98" height="60" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="911" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">rsvd</text>
+  <text x="911" y="125" text-anchor="middle" font-size="8" fill="#64748b">[6:0]</text>
+  <text x="911" y="139" text-anchor="middle" font-size="8" fill="#64748b">7 bits</text>
+
+  <!-- ==================== FIELD DESCRIPTIONS ==================== -->
+  <text x="510" y="172" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Field Descriptions</text>
+
+  <!-- Table header -->
+  <rect x="35" y="180" width="950" height="22" rx="2" fill="#1e40af"/>
+  <text x="120" y="195" text-anchor="middle" font-size="9" font-weight="bold" fill="white">Field</text>
+  <text x="240" y="195" text-anchor="middle" font-size="9" font-weight="bold" fill="white">Bits</text>
+  <text x="510" y="195" text-anchor="middle" font-size="9" font-weight="bold" fill="white">Description</text>
+
+  <!-- Row data -->
+  <rect x="35" y="202" width="950" height="22" rx="0" fill="#eff6ff"/>
+  <text x="120" y="216" text-anchor="middle" font-size="8" font-weight="bold" fill="#1e3a8a">dst_port</text>
+  <text x="240" y="216" text-anchor="middle" font-size="8" fill="#475569">[63:55] 9b</text>
+  <text x="510" y="216" text-anchor="middle" font-size="8" fill="#0f172a">Destination port (0–287 system-wide). From forwarding table lookup on dst_xpu or dst_acc_id.</text>
+
+  <rect x="35" y="224" width="950" height="22" rx="0" fill="white"/>
+  <text x="120" y="238" text-anchor="middle" font-size="8" font-weight="bold" fill="#312e81">vc</text>
+  <text x="240" y="238" text-anchor="middle" font-size="8" fill="#475569">[54:52] 3b</text>
+  <text x="510" y="238" text-anchor="middle" font-size="8" fill="#0f172a">Virtual channel (0–7). ESUN: AFH-G2 vc[2:0]. UALink: mapping table output.</text>
+
+  <rect x="35" y="246" width="950" height="22" rx="0" fill="#eff6ff"/>
+  <text x="120" y="260" text-anchor="middle" font-size="8" font-weight="bold" fill="#166534">sop / eop</text>
+  <text x="240" y="260" text-anchor="middle" font-size="8" fill="#475569">[51], [46] 1b</text>
+  <text x="510" y="260" text-anchor="middle" font-size="8" fill="#0f172a">Start-of-packet and end-of-packet markers. Used for reassembly. Single-cell: sop=1, eop=1.</text>
+
+  <rect x="35" y="268" width="950" height="22" rx="0" fill="white"/>
+  <text x="120" y="282" text-anchor="middle" font-size="8" font-weight="bold" fill="#4c1d95">cell_seq</text>
+  <text x="240" y="282" text-anchor="middle" font-size="8" fill="#475569">[50:47] 4b</text>
+  <text x="510" y="282" text-anchor="middle" font-size="8" fill="#0f172a">Cell index within packet (0–15). Supports up to 16 cells (2048B). All cells of a packet travel same path.</text>
+
+  <rect x="35" y="290" width="950" height="22" rx="0" fill="#eff6ff"/>
+  <text x="120" y="304" text-anchor="middle" font-size="8" font-weight="bold" fill="#92400e">ord</text>
+  <text x="240" y="304" text-anchor="middle" font-size="8" fill="#475569">[45:44] 2b</text>
+  <text x="510" y="304" text-anchor="middle" font-size="8" fill="#0f172a">Ordering mode: 00=strict (ESUN/UALink req), 01=relaxed (bulk), 10=unordered (UALink completions).</text>
+
+  <rect x="35" y="312" width="950" height="22" rx="0" fill="white"/>
+  <text x="120" y="326" text-anchor="middle" font-size="8" font-weight="bold" fill="#1e3a8a">src_port</text>
+  <text x="240" y="326" text-anchor="middle" font-size="8" fill="#475569">[43:35] 9b</text>
+  <text x="510" y="326" text-anchor="middle" font-size="8" fill="#0f172a">Source port (0–287 system-wide). Used for L2 credit return routing on egress.</text>
+
+  <rect x="35" y="334" width="950" height="22" rx="0" fill="#eff6ff"/>
+  <text x="120" y="348" text-anchor="middle" font-size="8" font-weight="bold" fill="#831843">pkt_seq</text>
+  <text x="240" y="348" text-anchor="middle" font-size="8" fill="#475569">[34:19] 16b</text>
+  <text x="510" y="348" text-anchor="middle" font-size="8" fill="#0f172a">Sequence number. ESUN: zero-extend from 9-bit AFH seq. UALink: copy 16-bit TL seq. Switch never modifies.</text>
+
+  <rect x="35" y="356" width="950" height="22" rx="0" fill="white"/>
+  <text x="120" y="370" text-anchor="middle" font-size="8" font-weight="bold" fill="#9a3412">pad_len</text>
+  <text x="240" y="370" text-anchor="middle" font-size="8" fill="#475569">[18:7] 12b</text>
+  <text x="510" y="370" text-anchor="middle" font-size="8" fill="#0f172a">Padding bytes in last cell (0–127). Only meaningful when eop=1. Egress strips these bytes before reframing.</text>
+
+  <rect x="35" y="378" width="950" height="22" rx="0" fill="#eff6ff"/>
+  <text x="120" y="392" text-anchor="middle" font-size="8" font-weight="bold" fill="#475569">reserved</text>
+  <text x="240" y="392" text-anchor="middle" font-size="8" fill="#475569">[6:0] 7b</text>
+  <text x="510" y="392" text-anchor="middle" font-size="8" fill="#0f172a">Reserved; zero on egress. Available for debug/vendor extension in future versions.</text>
+
+  <!-- ==================== PROTOCOL MAPPING ==================== -->
+  <text x="510" y="428" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a">Protocol → Cell Header Mapping</text>
+
+  <!-- ESUN -->
+  <rect x="35" y="437" width="455" height="70" rx="4" fill="#eff6ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="262" y="455" text-anchor="middle" font-size="9" font-weight="bold" fill="#312e81">ESUN / AFH-G2</text>
+  <text x="262" y="470" text-anchor="middle" font-size="8" fill="#1e40af">dst_port ← fwd_table[dst_xpu[9:0]]</text>
+  <text x="262" y="484" text-anchor="middle" font-size="8" fill="#1e40af">vc ← AFH-G2.vc[2:0]  •  pkt_seq ← {7'b0, AFH.seq[8:0]}</text>
+  <text x="262" y="498" text-anchor="middle" font-size="8" fill="#1e40af">src_port ← local ingress port#  •  ord ← 00 (strict) or 01 (relaxed)</text>
+
+  <!-- UALink -->
+  <rect x="530" y="437" width="455" height="70" rx="4" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+  <text x="757" y="455" text-anchor="middle" font-size="9" font-weight="bold" fill="#831843">UALink / TL Flit</text>
+  <text x="757" y="470" text-anchor="middle" font-size="8" fill="#9d174d">dst_port ← fwd_table[dst_acc_id[9:0]]</text>
+  <text x="757" y="484" text-anchor="middle" font-size="8" fill="#9d174d">vc ← vc_map[TL.vc[3:0]]  •  pkt_seq ← TL.seq[15:0]</text>
+  <text x="757" y="498" text-anchor="middle" font-size="8" fill="#9d174d">ord ← 10 if completion, 00 if request  •  VCs 8–15 → drop</text>
+</svg>
